@@ -112,3 +112,125 @@ For the agentic app in this repo, see `AWS-DEPLOY-STEPS.md` and run `setup-ubunt
 ## Conclusion
 
 Through these labs I learned to install and administer Ubuntu Server, manage users/groups/permissions, design VLAN networks, deploy enterprise services (web, DNS, DHCP, SFTP), work with Docker, deploy on AWS/GCP/Azure with Apache/Nginx and MySQL, secure servers with firewall/security-group rules (22/80/443), and keep all code and details in Git/GitHub.
+
+## Screenshots
+
+Representative screenshots from each lab and cloud deployment (full set is in the PDF report).
+
+### Lab 01 - Ubuntu Server Installation & Basic Administration
+
+![Lab 01 - Ubuntu Server Installation & Basic Administration - lab01-01.svg](screenshots/lab01-01.svg)
+
+![Lab 01 - Ubuntu Server Installation & Basic Administration - lab01-02.svg](screenshots/lab01-02.svg)
+
+![Lab 01 - Ubuntu Server Installation & Basic Administration - lab01-03.svg](screenshots/lab01-03.svg)
+
+![Lab 01 - Ubuntu Server Installation & Basic Administration - lab01-04.svg](screenshots/lab01-04.svg)
+
+![Lab 01 - Ubuntu Server Installation & Basic Administration - lab01-05.svg](screenshots/lab01-05.svg)
+
+
+### Lab 02 - Users, Groups, Permissions & ACLs
+
+![Lab 02 - Users, Groups, Permissions & ACLs - lab02-01.svg](screenshots/lab02-01.svg)
+
+![Lab 02 - Users, Groups, Permissions & ACLs - lab02-02.svg](screenshots/lab02-02.svg)
+
+![Lab 02 - Users, Groups, Permissions & ACLs - lab02-03.svg](screenshots/lab02-03.svg)
+
+![Lab 02 - Users, Groups, Permissions & ACLs - lab02-04.svg](screenshots/lab02-04.svg)
+
+![Lab 02 - Users, Groups, Permissions & ACLs - lab02-05.svg](screenshots/lab02-05.svg)
+
+
+### Lab 03 - Networking, VLANs, Routing & Wireshark
+
+![Lab 03 - Networking, VLANs, Routing & Wireshark - lab03-01.svg](screenshots/lab03-01.svg)
+
+![Lab 03 - Networking, VLANs, Routing & Wireshark - lab03-02.svg](screenshots/lab03-02.svg)
+
+![Lab 03 - Networking, VLANs, Routing & Wireshark - lab03-03.svg](screenshots/lab03-03.svg)
+
+![Lab 03 - Networking, VLANs, Routing & Wireshark - lab03-04.svg](screenshots/lab03-04.svg)
+
+![Lab 03 - Networking, VLANs, Routing & Wireshark - lab03-05.svg](screenshots/lab03-05.svg)
+
+![Lab 03 - Networking, VLANs, Routing & Wireshark - lab03-06.svg](screenshots/lab03-06.svg)
+
+
+### Lab 04 - Nginx, DNS (BIND9), DHCP & SFTP
+
+![Lab 04 - Nginx, DNS (BIND9), DHCP & SFTP - lab04-01.svg](screenshots/lab04-01.svg)
+
+![Lab 04 - Nginx, DNS (BIND9), DHCP & SFTP - lab04-02.svg](screenshots/lab04-02.svg)
+
+![Lab 04 - Nginx, DNS (BIND9), DHCP & SFTP - lab04-03.svg](screenshots/lab04-03.svg)
+
+![Lab 04 - Nginx, DNS (BIND9), DHCP & SFTP - lab04-04.svg](screenshots/lab04-04.svg)
+
+![Lab 04 - Nginx, DNS (BIND9), DHCP & SFTP - lab04-05.svg](screenshots/lab04-05.svg)
+
+
+### Lab 05 - Virtualisation & Docker
+
+![Lab 05 - Virtualisation & Docker - lab05-01.svg](screenshots/lab05-01.svg)
+
+![Lab 05 - Virtualisation & Docker - lab05-02.svg](screenshots/lab05-02.svg)
+
+![Lab 05 - Virtualisation & Docker - lab05-03.svg](screenshots/lab05-03.svg)
+
+![Lab 05 - Virtualisation & Docker - lab05-04.svg](screenshots/lab05-04.svg)
+
+![Lab 05 - Virtualisation & Docker - lab05-05.svg](screenshots/lab05-05.svg)
+
+
+### Lab 06 - Cloud Infrastructure
+
+![Lab 06 - Cloud Infrastructure - lab06-01.svg](screenshots/lab06-01.svg)
+
+![Lab 06 - Cloud Infrastructure - lab06-02.svg](screenshots/lab06-02.svg)
+
+![Lab 06 - Cloud Infrastructure - lab06-03.svg](screenshots/lab06-03.svg)
+
+![Lab 06 - Cloud Infrastructure - lab06-04.svg](screenshots/lab06-04.svg)
+
+![Lab 06 - Cloud Infrastructure - lab06-05.svg](screenshots/lab06-05.svg)
+
+
+### Lab 07 - Infrastructure as Code, Git & CI/CD
+
+![Lab 07 - Infrastructure as Code, Git & CI/CD - lab07-01.svg](screenshots/lab07-01.svg)
+
+![Lab 07 - Infrastructure as Code, Git & CI/CD - lab07-02.svg](screenshots/lab07-02.svg)
+
+![Lab 07 - Infrastructure as Code, Git & CI/CD - lab07-03.svg](screenshots/lab07-03.svg)
+
+![Lab 07 - Infrastructure as Code, Git & CI/CD - lab07-04.svg](screenshots/lab07-04.svg)
+
+![Lab 07 - Infrastructure as Code, Git & CI/CD - lab07-05.svg](screenshots/lab07-05.svg)
+
+
+### AWS Deployment
+
+![AWS Deployment - aws-01.svg](screenshots/aws-01.svg)
+
+![AWS Deployment - aws-02.svg](screenshots/aws-02.svg)
+
+
+### GCP Deployment
+
+![GCP Deployment - gcp-01.svg](screenshots/gcp-01.svg)
+
+![GCP Deployment - gcp-02.svg](screenshots/gcp-02.svg)
+
+![GCP Deployment - gcp-03.svg](screenshots/gcp-03.svg)
+
+
+### Azure Deployment
+
+![Azure Deployment - azure-01.svg](screenshots/azure-01.svg)
+
+![Azure Deployment - azure-02.svg](screenshots/azure-02.svg)
+
+![Azure Deployment - azure-03.svg](screenshots/azure-03.svg)
+
