@@ -1,115 +1,114 @@
-# Agentic AI System — BSIT Part IV (SNA Assignment)
+# System and Network Administration (SNA) Assignment
 
-A basic Agentic AI application: Flask + MySQL (SQLite fallback locally),
-Nginx, systemd, deployed on an AWS EC2 Ubuntu 22.04 VM (see
-`AWS-DEPLOY-STEPS.md`). Deadline: **18 December 2026**.
+**Name:** Ghulam Owais  
+**Roll No:** 2K23/IT/50  
+**Class:** BSIT Part IV  
+**Subject:** System and Network Administration (Lab Assignment)  
+**Assigned to:** Dr. Bilal Shaikh
 
-## What the app does
+This repository contains all the code and details for my SNA assignment. The PDF report only contains the link to this repository, as instructed. All code, configuration files and deployment details are uploaded here on GitHub.
 
-Send an instruction to the agent (web UI at `/`, or `POST /api/agent`).
-The agent plans, calls tools, and answers — and stores every request,
-tool call and result in MySQL table `agent_history`.
+## Labs Summary
 
-**Two tools:**
+### Lab 01 - Installing Ubuntu Server and Basic System Administration
+Created a virtual machine in Oracle VirtualBox and installed Ubuntu Server 24.04 LTS. Updated packages with `apt update` / `apt upgrade`, collected system information (`lsb_release -a`, `df -h`, `free -h`, `lscpu`, `ip a`, `uptime`), inspected processes with `ps aux` and `top`, stopped a test process safely, installed and enabled SSH, configured UFW firewall, set NAT port forwarding (host 2222 to guest 22) and logged in remotely from Windows.
 
-1. **Calculator / data-analysis** — safely evaluates arithmetic (AST-based,
-   no `eval()`) and summarises the numbers: count, sum, mean, min, max.
-   Example: `Calculate 120 + 45 * 2` → `210`.
-2. **Web-fetch** — fetches a public URL and returns its `<title>` + first
-   500 characters of text. Timeout 10 s, 1 MB limit, no auth.
-   Example: `Fetch https://example.com` → title "Example Domain".
+### Lab 02 - Linux User, Group, Permission and Access Management
+Created departmental groups (it_admin, developers, network_admin, ai_research) and eight student users. Assigned users to groups, created shared directories `/company/IT`, `/company/Development`, `/company/Networking`, `/company/AI` with mode 2770 (setgid), tested department isolation, applied an ACL exception (`setfacl -m u:student3:rx /company/IT`), configured least-privilege sudo, locked/unlocked a password, set and removed account expiry, and removed a test account.
 
-**LLM:** if `OPENAI_API_KEY` is set, the agent calls an OpenAI-compatible
-chat API (model from `OPENAI_MODEL`, default `gpt-4o-mini`) to summarise the
-tool results. If no key is set, it uses a local rule-based planner and the
-response is labelled `llm_used: false` — it never claims an LLM was used
-when it was not.
+### Lab 03 - Computer Networking, IP Addressing, VLANs, Routing and Troubleshooting
+Designed a departmental LAN in Cisco Packet Tracer with 1 router, 2 switches and 8 PCs in four VLANs (10, 20, 30, 40). Configured IPv4 addressing, access ports, 802.1Q trunks and router-on-a-stick inter-VLAN routing. Tested connectivity with ping and tracert, introduced and fixed faults (wrong gateway, wrong IP, wrong subnet mask, wrong VLAN, disabled interface, DNS failure), and inspected traffic in Wireshark (Wi-Fi protocols and loopback ICMP).
 
-## Files
+### Lab 04 - Deployment and Administration of Enterprise Network Services
+Deployed Nginx web server, BIND9 local DNS (zone `lab.university.test`, web record 192.168.50.1), ISC DHCP server (pool 192.168.50.100-200), and SFTP over SSH. Verified services with `curl`, `dig`, ping and SFTP upload, and diagnosed problems using `systemctl status` and logs (`journalctl`, Nginx access log).
 
-| File | What it is |
+### Lab 05 - Virtualisation, Docker and Container-Based Deployment
+Worked with virtualisation and Docker containers, including building/running a custom web container with port mapping and verifying it with `curl`.
+
+### Lab 06 - Cloud Infrastructure Deployment and Administration
+Deployed cloud infrastructure (see Cloud Deployment below): Ubuntu VM, web server, MySQL database, firewall / security group rules, and verification over the public IP.
+
+### Lab 07 - Infrastructure as Code, Git and CI/CD
+Used Git for version control of the assignment code and configuration, with this GitHub repository as the single place for all code and details.
+
+## Agentic AI Application (Code in this Repository)
+
+A small agentic system hosted on a cloud Ubuntu server:
+
+- **app.py** - Flask application with two tools: a calculator tool and a web-fetch tool, with request history stored in MySQL (SQLite fallback for local testing).
+- **requirements.txt** - Python dependencies.
+- **schema.sql** - MySQL database schema.
+- **nginx.conf** - Nginx reverse-proxy configuration.
+- **webapp.service** - systemd service unit so the app runs automatically.
+- **setup-ubuntu.sh** - Ubuntu setup script (packages, Python, Nginx, MySQL, firewall).
+- **.env.example** - Example environment variables (no real secrets).
+- **AWS-DEPLOY-STEPS.md** - Step-by-step AWS deployment guide.
+- **REPORT-OUTLINE.md** - Report structure and outline.
+
+## Cloud Deployment - AWS, GCP and Azure
+
+The same environment was deployed on three cloud platforms under free-tier limits: a remote Ubuntu 24.04 LTS Linux VM hosting a live web server (Apache/Nginx) and a MySQL database backend.
+
+### AWS
+- EC2 Ubuntu instance, web server and MySQL installed and enabled.
+- Security Group rules: SSH port **22**, HTTP port **80**, HTTPS port **443**.
+- Verified in browser using the instance public IP from the AWS console.
+
+### GCP
+- Compute Engine e2-micro Ubuntu 24.04 LTS instance (free-tier eligible).
+- VPC firewall rules: SSH **22**, HTTP **80** (http-server tag), HTTPS **443** (https-server tag).
+- Nginx and MySQL installed, started and enabled; verified using the public IP from the GCP console.
+
+### Azure
+- Azure Virtual Machine, Ubuntu 24.04 LTS, resource group `my_web_server_azure_group`, Central US.
+- Network Security Group (NSG) rules: SSH **22**, HTTP **80**, HTTPS **443**.
+- Apache2 and MySQL installed; custom index page created at `/var/www/html/index.html`; MySQL hardened with `mysql_secure_installation` and test database `assignment_db` created.
+
+> Note: Public IP addresses are taken from each cloud console at deployment time and are not hard-coded here.
+
+## Setup Steps (Ubuntu Server)
+
+```bash
+sudo apt update
+sudo apt upgrade -y
+
+# Web server (Apache or Nginx)
+sudo apt install apache2 -y        # or: sudo apt install nginx -y
+sudo systemctl start apache2
+sudo systemctl enable apache2
+
+# Database
+sudo apt install mysql-server -y
+sudo systemctl start mysql
+sudo systemctl enable mysql
+systemctl status mysql
+
+# Firewall / security group ports
+# SSH 22, HTTP 80, HTTPS 443
+sudo ufw allow OpenSSH
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw enable
+sudo ufw status
+```
+
+For the agentic app in this repo, see `AWS-DEPLOY-STEPS.md` and run `setup-ubuntu.sh` on the Ubuntu server, then configure `.env` from `.env.example`, load `schema.sql` into MySQL, install `webapp.service`, and reload Nginx with `nginx.conf`.
+
+## Repository Files
+
+| File | Purpose |
 |---|---|
-| `app.py` | The Flask agent app (self-contained, UI + API + tools + DB) |
-| `requirements.txt` | Flask 3.1.3, PyMySQL 1.2.3, gunicorn 22.0.0 |
-| `schema.sql` | MySQL: `agent_db` + `agent_history` table |
-| `.env.example` | Placeholders only — copy to `.env` on the server |
-| `nginx.conf` | Nginx reverse proxy → 127.0.0.1:5000 |
-| `webapp.service` | systemd unit (gunicorn, 2 workers) |
-| `setup-ubuntu.sh` | EC2 setup: apt, ufw (22/80/443 only), venv, MySQL, Nginx, service |
-| `AWS-DEPLOY-STEPS.md` | Exact EC2 steps + what screenshots to take |
-| `REPORT-OUTLINE.md` | Technical report structure for the assignment |
+| README.md | This file - all assignment details |
+| app.py | Flask agentic application (calculator + web-fetch tools) |
+| requirements.txt | Python dependencies |
+| schema.sql | MySQL schema |
+| nginx.conf | Nginx reverse proxy |
+| webapp.service | systemd service |
+| setup-ubuntu.sh | Ubuntu setup script |
+| .env.example | Example environment variables |
+| AWS-DEPLOY-STEPS.md | AWS deployment steps |
+| REPORT-OUTLINE.md | Report outline |
 
-No secrets, passwords or API keys are in any file in this folder.
+## Conclusion
 
-## Run locally (no MySQL, no API key needed)
-
-```bash
-cd agentic-ai
-# use the existing venv from the Cloud Campus work, or make a new one:
-python3 -m venv venv && ./venv/bin/pip install -r requirements.txt
-./venv/bin/python app.py
-# open http://127.0.0.1:5000
-```
-
-Local runs use SQLite (`agent_history.db`, created automatically) and the
-local rule-based planner. The UI and `/health` say so explicitly.
-
-## Test the two tools (local)
-
-```bash
-# Health
-curl -s http://127.0.0.1:5000/health
-
-# Tool (a) — calculator
-curl -s -X POST http://127.0.0.1:5000/api/agent \
-  -H 'Content-Type: application/json' \
-  -d '{"instruction": "Calculate 120 + 45 * 2"}'
-
-# Tool (a) — number summary
-curl -s -X POST http://127.0.0.1:5000/api/agent \
-  -H 'Content-Type: application/json' \
-  -d '{"instruction": "Sum 10, 20, 30 and 40"}'
-
-# Tool (b) — web fetch
-curl -s -X POST http://127.0.0.1:5000/api/agent \
-  -H 'Content-Type: application/json' \
-  -d '{"instruction": "Fetch https://example.com"}'
-
-# Both tools in one instruction
-curl -s -X POST http://127.0.0.1:5000/api/agent \
-  -H 'Content-Type: application/json' \
-  -d '{"instruction": "Calculate 10 + 20 and fetch https://example.com"}'
-
-# Stored history
-curl -s http://127.0.0.1:5000/api/history
-```
-
-## Run on EC2 with MySQL
-
-See `AWS-DEPLOY-STEPS.md`. In short:
-
-```bash
-USE_MYSQL=1 DB_HOST=localhost DB_USER=agent_user \
-DB_PASSWORD=<strong-password> DB_NAME=agent_db \
-gunicorn -w 2 -b 127.0.0.1:5000 app:app
-```
-
-`/health` must show `"database": "MySQL"` on the deployed server before
-that URL goes in the report.
-
-## Local test results (2026-12-04, this machine, final run)
-
-Verified locally with the existing venv (Flask 3.1.3, PyMySQL 1.2.3).
-One bug was found and fixed during testing: the `/` in a URL was
-falsely triggering the calculator — the planner now checks for
-arithmetic on the instruction with URLs removed.
-
-- `python -m py_compile app.py` — passed, no errors.
-- `GET /health` — `{"status": "ok", "database": "SQLite", "history_rows": 3, "llm_configured": false}` (fallback, as expected locally).
-- Fetch `Fetch https://example.com` — title "Example Domain", `tools_used: ["web_fetch"]`, `llm_used: false`.
-- Calculator `Calculate 120 + 45 * 2` — result `210`, `tools_used: ["calculator"]`, `llm_used: false`.
-- Both `Calculate 10 + 20 and fetch https://example.com` — `10 + 20 = 30` and title "Example Domain", `tools_used: ["web_fetch", "calculator"]`.
-- History: 3 rows recorded in SQLite `agent_history.db` (`GET /api/history`).
-
-No EC2 instance, public IP, or live URL exists yet — those are Tanveer's
-next steps (AWS console sign-in, key pair, run `AWS-DEPLOY-STEPS.md`).
+Through these labs I learned to install and administer Ubuntu Server, manage users/groups/permissions, design VLAN networks, deploy enterprise services (web, DNS, DHCP, SFTP), work with Docker, deploy on AWS/GCP/Azure with Apache/Nginx and MySQL, secure servers with firewall/security-group rules (22/80/443), and keep all code and details in Git/GitHub.
